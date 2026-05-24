@@ -1,0 +1,58 @@
+.control-group {
+  display: flex;
+  align-items: stretch;
+}
+
+.control-group > .group-control {
+  min-height: 44px;
+}
+
+.control-group--row {
+  flex-direction: row;
+}
+
+.control-group--column {
+  flex-direction: column;
+}
+
+.control-group--row > .group-control + .group-control {
+  margin-left: -1px;
+}
+
+.control-group--column > .group-control + .group-control {
+  margin-top: -1px;
+}
+
+.control-group--row > .group-control {
+  border-radius: 0;
+}
+
+.control-group--column > .group-control {
+  border-radius: 0;
+}
+
+.control-group--row > .group-control:first-child {
+  border-top-left-radius: 8px;
+  border-bottom-left-radius: 8px;
+}
+
+.control-group--row > .group-control:last-child {
+  border-top-right-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.control-group--column > .group-control:first-child {
+  border-top-left-radius: 8px;
+  border-top-right-radius: 8px;
+}
+
+.control-group--column > .group-control:last-child {
+  border-bottom-left-radius: 8px;
+  border-bottom-right-radius: 8px;
+}
+
+.control-group > .group-control:focus-within,
+.control-group > .group-control:focus {
+  position: relative;
+  z-index: 1;
+}

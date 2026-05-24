@@ -1,0 +1,14 @@
+<div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,2fr)_minmax(0,1fr)]">
+  <section class="hidden lg:block">
+    <app-left-rail />
+  </section>
+
+  <section class="min-w-0 lg:col-span-2">
+    <app-section-panel title="Explorar">
+      <app-search-bar placeholder="Buscar por perfis, organizacoes e projetos..." (searched)="onSearch($event)" />
+      <div class="mt-5">
+        <app-empty-state title="Nada carregado ainda" description="Resultados de busca e descoberta aparecerao aqui." />
+      </div>
+    </app-section-panel>
+  </section>
+</div>

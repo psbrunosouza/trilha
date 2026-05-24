@@ -1,0 +1,46 @@
+<div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,2fr)_minmax(0,1fr)]">
+  <section class="hidden lg:block">
+    <app-left-rail />
+  </section>
+
+  <section class="min-w-0 space-y-6">
+    <section class="surface-card overflow-hidden">
+      <div class="h-32 bg-[var(--color-primary-bg)]"></div>
+      <div class="p-5">
+        <div class="grid gap-4 md:grid-cols-[120px_minmax(0,1fr)] md:items-end">
+          <div class="-mt-16 grid h-24 w-24 place-items-center rounded-lg border-4 border-[var(--color-input)] bg-[var(--color-secondary-bg)] text-2xl font-black text-[var(--color-secondary-content)] md:h-28 md:w-28">
+            U
+          </div>
+          <div>
+            <app-page-header eyebrow="Perfil" title="Perfil publico" description="Informacoes pessoais, projetos, organizacoes, publicacoes e atividades recentes." />
+          </div>
+        </div>
+        <div class="mt-4 flex justify-end">
+          <app-ui-button label="Editar perfil" variant="secondary" />
+        </div>
+      </div>
+    </section>
+
+    <app-section-panel title="Informacoes pessoais">
+      <form class="grid gap-4">
+        <label class="text-sm font-bold">Nome<input class="field mt-2" name="name" /></label>
+        <label class="text-sm font-bold">Username<input class="field mt-2" name="username" /></label>
+        <label class="text-sm font-bold">Bio<textarea class="field mt-2 min-h-28 py-3" name="bio"></textarea></label>
+      </form>
+    </app-section-panel>
+
+    <app-section-panel title="Publicacoes recentes">
+      <app-empty-state title="Nenhuma publicacao" description="As publicacoes criadas pelo usuario serao exibidas aqui." />
+    </app-section-panel>
+  </section>
+
+  <section class="min-w-0 space-y-4">
+    <app-search-bar placeholder="Buscar no perfil..." />
+    <app-section-panel title="Projetos associados">
+      <app-empty-state title="Nenhum projeto associado" description="Projetos aparecem quando o usuario cria ou participa de um projeto." />
+    </app-section-panel>
+    <app-section-panel title="Organizacoes associadas">
+      <app-empty-state title="Nenhuma organizacao associada" description="Organizacoes aparecem quando o usuario cria ou participa de uma." />
+    </app-section-panel>
+  </section>
+</div>

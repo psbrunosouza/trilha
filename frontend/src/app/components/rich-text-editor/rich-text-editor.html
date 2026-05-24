@@ -1,0 +1,61 @@
+<section [class]="wrapperClass()">
+  <div class="mb-3 flex flex-wrap items-center gap-2 border-b border-[var(--color-border)] pb-3">
+    <button
+      type="button"
+      class="grid h-9 w-9 place-items-center rounded-md border border-[var(--color-border)] bg-[var(--color-input)]"
+      [disabled]="disabled()"
+      (click)="format('bold')"
+      aria-label="Negrito"
+      title="Negrito"
+    >
+      <svg lucideBold size="16" />
+    </button>
+    <button
+      type="button"
+      class="grid h-9 w-9 place-items-center rounded-md border border-[var(--color-border)] bg-[var(--color-input)]"
+      [disabled]="disabled()"
+      (click)="format('italic')"
+      aria-label="Italico"
+      title="Italico"
+    >
+      <svg lucideItalic size="16" />
+    </button>
+    <button
+      type="button"
+      class="grid h-9 w-9 place-items-center rounded-md border border-[var(--color-border)] bg-[var(--color-input)]"
+      [disabled]="disabled()"
+      (click)="format('insertUnorderedList')"
+      aria-label="Lista"
+      title="Lista"
+    >
+      <svg lucideList size="16" />
+    </button>
+    <button
+      type="button"
+      class="grid h-9 w-9 place-items-center rounded-md border border-[var(--color-border)] bg-[var(--color-input)]"
+      [disabled]="disabled()"
+      (click)="format('formatBlock')"
+      aria-label="Citacao"
+      title="Citacao"
+    >
+      <svg lucideQuote size="16" />
+    </button>
+  </div>
+
+  <div
+    #editor
+    class="rte-editor min-h-24 rounded-md border border-[var(--color-border)] bg-[var(--color-input)] px-3 py-2 text-sm leading-6 text-[var(--color-base-content)] focus-within:border-[var(--color-ring)]"
+    [style.min-height]="minHeight()"
+    [attr.data-placeholder]="placeholder()"
+    [attr.contenteditable]="!disabled()"
+    [attr.aria-label]="placeholder()"
+    role="textbox"
+    (input)="onInput()"
+  ></div>
+
+  <div class="mt-3 flex justify-end">
+    <app-ui-button label="Publicar" [disabled]="disabled()" (pressed)="submit()">
+      <svg lucideSend size="16" />
+    </app-ui-button>
+  </div>
+</section>

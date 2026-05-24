@@ -1,0 +1,59 @@
+<main class="grid min-h-screen lg:grid-cols-[0.95fr_1.05fr]">
+  <section class="flex min-h-[42vh] flex-col justify-between bg-[var(--color-primary-bg)] p-8 text-[var(--color-primary-content)] lg:min-h-screen">
+    <a routerLink="/" class="text-xl font-black">Trilha</a>
+    <div class="max-w-xl">
+      <p class="text-xs font-bold uppercase tracking-[0.18em] text-[var(--color-secondary-bg)]">Projeto como comunidade</p>
+      <h1 class="mt-4 text-4xl font-black leading-tight md:text-5xl">Um ambiente unico para trabalhar, decidir e registrar contexto.</h1>
+      <p class="mt-5 text-sm leading-6 text-[var(--color-secondary-bg)]">
+        Acesso preparado para login, cadastro, recuperacao de senha e confirmacao de e-mail.
+      </p>
+    </div>
+    <p class="text-xs text-[var(--color-secondary-bg)]">API alvo: /api/v1/auth</p>
+  </section>
+
+  <section class="flex items-center justify-center p-6">
+    <div class="w-full max-w-md">
+      <div class="mb-6 grid grid-cols-2 gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] p-1">
+        <button [class]="mode() === 'login' ? 'rounded-md bg-[var(--color-secondary-bg)] px-3 py-2 text-sm font-bold' : 'rounded-md px-3 py-2 text-sm font-bold'" (click)="setMode('login')">Login</button>
+        <button [class]="mode() === 'signup' ? 'rounded-md bg-[var(--color-secondary-bg)] px-3 py-2 text-sm font-bold' : 'rounded-md px-3 py-2 text-sm font-bold'" (click)="setMode('signup')">Cadastro</button>
+      </div>
+
+      <form class="surface-card space-y-4 p-6" (ngSubmit)="submit()">
+        @if (mode() === 'signup') {
+          <label class="block text-sm font-bold">Nome<input class="field mt-2" name="name" [(ngModel)]="form().name" required /></label>
+          <label class="block text-sm font-bold">Username<input class="field mt-2" name="username" [(ngModel)]="form().username" required /></label>
+        }
+
+        <label class="block text-sm font-bold">E-mail<input class="field mt-2" name="email" type="email" [(ngModel)]="form().email" required /></label>
+
+        @if (mode() === 'login' || mode() === 'signup') {
+          <label class="block text-sm font-bold">Senha<input class="field mt-2" name="password" type="password" [(ngModel)]="form().password" required /></label>
+        }
+
+        @if (mode() === 'confirm') {
+          <label class="block text-sm font-bold">Codigo de confirmacao<input class="field mt-2" name="code" /></label>
+        }
+
+        @if (error()) {
+          <p class="rounded-lg border border-[var(--color-destructive)] bg-red-50 px-3 py-2 text-sm font-semibold text-[var(--color-destructive)]">{{ error() }}</p>
+        }
+
+        <app-ui-button
+          [label]="loading() ? 'Processando...' : mode() === 'signup' ? 'Criar conta' : mode() === 'recover' ? 'Enviar recuperacao' : mode() === 'confirm' ? 'Confirmar e-mail' : 'Entrar'"
+          [disabled]="loading()"
+          buttonType="submit"
+          className="w-full"
+        >
+          <svg lucideLogIn size="18" />
+        </app-ui-button>
+
+        <button type="button" class="w-full rounded-lg border border-[var(--color-border)] px-4 py-3 text-sm font-bold" (click)="setMode('confirm')">
+          Confirmar e-mail
+        </button>
+        <button type="button" class="w-full text-sm font-bold text-[var(--color-primary-bg)]" (click)="setMode('recover')">
+          Recuperar senha
+        </button>
+      </form>
+    </div>
+  </section>
+</main>

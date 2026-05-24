@@ -1,0 +1,46 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: trila-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: trilha
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # backend:
+  #   build:
+  #     context: ./backend
+  #     dockerfile: Dockerfile
+  #   container_name: trila-backend
+  #   depends_on:
+  #     - postgres
+  #   environment:
+  #     PORT: 3000
+  #     DATABASE_URL: postgresql://postgres:postgres@postgres:5432/trilha
+  #     JWT_SECRET: super-secret-jwt
+  #     JWT_EXPIRES_IN: 1d
+  #     GOOGLE_CLIENT_ID: ${GOOGLE_CLIENT_ID:-157753121253-nt82v3qg0582aot0mk452voo4j1fak73.apps.googleusercontent.com}
+  #     GOOGLE_CLIENT_SECRET: ${GOOGLE_CLIENT_SECRET:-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}
+  #     GOOGLE_CALLBACK_URL: ${GOOGLE_CALLBACK_URL:-http://localhost:3000/api/v1/auth/google/callback}
+  #   ports:
+  #     - "3000:3000"
+  #   command: sh -c "npm run prisma:generate && npm run start:dev"
+
+  # frontend:
+  #   build:
+  #     context: ./frontend
+  #     dockerfile: Dockerfile
+  #   container_name: trila-frontend
+  #   depends_on:
+  #     - backend
+  #   ports:
+  #     - "4200:4200"
+  #   command: npm run start -- --host 0.0.0.0 --port 4200
+
+volumes:
+  postgres_data:

@@ -1,0 +1,88 @@
+<div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,2fr)_minmax(0,1fr)]">
+  <section class="hidden lg:block">
+    <app-left-rail />
+  </section>
+
+  <section class="min-w-0 space-y-6">
+    <section class="surface-card overflow-hidden">
+      <div class="h-32 bg-[var(--color-primary-bg)]"></div>
+      <div class="p-5">
+        <div class="grid gap-4 md:grid-cols-[120px_minmax(0,1fr)] md:items-end">
+          <div class="-mt-16 grid h-24 w-24 place-items-center rounded-lg border-4 border-[var(--color-input)] bg-[var(--color-secondary-bg)] text-2xl font-black text-[var(--color-secondary-content)] md:h-28 md:w-28">
+            PRJ
+          </div>
+          <div>
+            <app-page-header eyebrow="Projeto" title="Perfil do projeto" description="Espaco vivo com feed, tarefas, fragmentos e participantes." />
+          </div>
+        </div>
+        <div class="mt-4 flex justify-end">
+          <app-ui-button label="Salvar projeto" />
+        </div>
+      </div>
+    </section>
+
+    <app-section-panel title="Dados do projeto">
+      <form class="grid gap-4 md:grid-cols-2">
+        <label class="text-sm font-bold">Nome<input class="field mt-2" name="name" /></label>
+        <label class="text-sm font-bold">Organizacao<input class="field mt-2" name="organizationId" /></label>
+        <label class="text-sm font-bold md:col-span-2">Descricao<textarea class="field mt-2 min-h-24 py-3" name="description"></textarea></label>
+        <label class="text-sm font-bold">Logo<input class="field mt-2" name="logo" /></label>
+        <label class="text-sm font-bold">Banner<input class="field mt-2" name="banner" /></label>
+      </form>
+    </app-section-panel>
+
+    <nav class="flex flex-wrap gap-2 rounded-lg border border-[var(--color-border)] bg-[var(--color-input)] p-2">
+      @for (tab of tabs; track tab.id) {
+        <button
+          type="button"
+          [class]="activeTab() === tab.id ? 'rounded-md bg-[var(--color-secondary-bg)] px-4 py-2 text-sm font-bold' : 'rounded-md px-4 py-2 text-sm font-bold'"
+          (click)="setTab(tab.id)"
+        >
+          {{ tab.label }}
+        </button>
+      }
+    </nav>
+
+    @if (activeTab() === 'feed') {
+      <app-section-panel title="Feed do projeto" description="Timeline principal do projeto.">
+        <app-empty-state title="Nenhuma publicacao no projeto" description="Publicacoes manuais, automaticas e de IA serao exibidas aqui." />
+      </app-section-panel>
+    }
+
+    @if (activeTab() === 'tasks') {
+      <app-section-panel title="Tarefas" description="Atividades executaveis do projeto.">
+        <app-empty-state title="Nenhuma tarefa" description="Tarefas criadas no projeto aparecerao nesta aba." />
+      </app-section-panel>
+    }
+
+    @if (activeTab() === 'fragments') {
+      <app-section-panel title="Fragmentos" description="Base de conhecimento do projeto.">
+        <app-empty-state title="Nenhum fragmento" description="Documentos, links, arquivos e notas do projeto aparecerao aqui." />
+      </app-section-panel>
+    }
+
+    @if (activeTab() === 'participants') {
+      <app-section-panel title="Participantes" description="Usuarios associados ao projeto.">
+        <app-empty-state title="Nenhum participante" description="Participantes adicionados ao projeto aparecerao aqui." />
+      </app-section-panel>
+    }
+  </section>
+
+  <section class="min-w-0 space-y-4">
+    <app-search-bar placeholder="Buscar no contexto do projeto..." />
+    <app-section-panel title="Publicar no projeto">
+      <form class="grid gap-4">
+        <label class="text-sm font-bold">Titulo<input class="field mt-2" name="title" /></label>
+        <label class="text-sm font-bold">Conteudo<textarea class="field mt-2 min-h-24 py-3" name="content"></textarea></label>
+        <div class="grid gap-4">
+          <label class="text-sm font-bold">Tipo<select class="field mt-2" name="type"><option>Atualizacao</option><option>Ideia</option><option>Decisao</option><option>Pergunta</option><option>Aviso</option></select></label>
+          <label class="text-sm font-bold">Origem<select class="field mt-2" name="origin"><option>Manual</option><option>Sistema</option><option>IA</option></select></label>
+        </div>
+        <app-ui-button label="Publicar" className="w-full" />
+      </form>
+    </app-section-panel>
+    <app-section-panel title="Atividades recentes">
+      <app-empty-state title="Sem atividades recentes" description="Mudancas de tarefas, fragmentos e participantes aparecerao aqui." />
+    </app-section-panel>
+  </section>
+</div>

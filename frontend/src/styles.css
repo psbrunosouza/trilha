@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+:root {
+  --color-base-bg: #f3f1ea;
+  --color-base-content: #151a1f;
+
+  --color-primary-bg: #0f5b4d;
+  --color-primary-content: #f8fff9;
+
+  --color-secondary-bg: #eef0dc;
+  --color-secondary-content: #2d3321;
+
+  --color-accent-bg: #d95f32;
+  --color-accent-content: #fff8f2;
+
+  --color-muted: #69706f;
+  --color-destructive: #b42318;
+
+  --color-border: #d8d4c5;
+  --color-input: #fffdf8;
+  --color-ring: #0f766e;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: "Aptos", "Segoe UI", sans-serif;
+  background:
+    linear-gradient(90deg, rgba(15, 91, 77, 0.05) 1px, transparent 1px),
+    linear-gradient(rgba(15, 91, 77, 0.04) 1px, transparent 1px),
+    var(--color-base-bg);
+  background-size: 28px 28px;
+  color: var(--color-base-content);
+}
+
+.surface-card {
+  border: 1px solid var(--color-border);
+  border-radius: 8px;
+  background: var(--color-input);
+  box-shadow: 0 12px 30px rgba(21, 26, 31, 0.08);
+}
+
+.field {
+  min-height: 44px;
+  width: 100%;
+  border-radius: 8px;
+  border: 1px solid var(--color-border);
+  background: var(--color-input);
+  padding: 0 12px;
+  color: var(--color-base-content);
+  outline: none;
+}
+
+.field:focus {
+  border-color: var(--color-ring);
+  box-shadow: 0 0 0 3px color-mix(in srgb, var(--color-ring) 18%, transparent);
+}
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  border: 1px solid var(--color-border);
+  background: color-mix(in srgb, var(--color-secondary-bg) 70%, white);
+  padding: 4px 10px;
+  color: var(--color-secondary-content);
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.rte-editor:empty::before {
+  content: attr(data-placeholder);
+  color: var(--color-muted);
+}
+
+.rte-editor blockquote {
+  margin: 8px 0;
+  border-left: 3px solid var(--color-border);
+  padding-left: 10px;
+  color: var(--color-muted);
+}
+
+.rte-editor ul {
+  margin: 8px 0;
+  padding-left: 20px;
+  list-style: disc;
+}

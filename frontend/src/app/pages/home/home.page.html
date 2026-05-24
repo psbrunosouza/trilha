@@ -1,0 +1,48 @@
+<div class="grid items-start gap-6 lg:grid-cols-[280px_minmax(0,2fr)_minmax(0,1fr)]">
+  <section class="hidden lg:block">
+    <app-left-rail />
+  </section>
+
+  <section class="min-w-0">
+    <nav class="surface-card mb-4 flex gap-1 p-2 lg:hidden">
+      <a routerLink="/feed" routerLinkActive="bg-[var(--color-secondary-bg)]" class="flex-1 rounded-md px-3 py-2 text-center text-xs font-bold">Feed</a>
+      <a routerLink="/profile" routerLinkActive="bg-[var(--color-secondary-bg)]" class="flex-1 rounded-md px-3 py-2 text-center text-xs font-bold">Perfil</a>
+      <a routerLink="/organizations" routerLinkActive="bg-[var(--color-secondary-bg)]" class="flex-1 rounded-md px-3 py-2 text-center text-xs font-bold">Org</a>
+      <a routerLink="/projects/new" routerLinkActive="bg-[var(--color-secondary-bg)]" class="flex-1 rounded-md px-3 py-2 text-center text-xs font-bold">Projeto</a>
+    </nav>
+
+    <app-rich-text-editor
+      className="mb-5"
+      placeholder="Compartilhe uma atualizacao, ideia, decisao, pergunta ou aviso..."
+      (contentChange)="onPostDraftChange($event)"
+      (submitted)="onPostSubmit($event)"
+    />
+
+    <app-section-panel title="Feed">
+      <app-empty-state title="Nenhuma publicacao ainda" description="As postagens dos projetos aparecem aqui em ordem cronologica, de cima para baixo." />
+    </app-section-panel>
+  </section>
+
+  <div class="flex min-w-0 flex-col gap-4">
+    <div class="flex justify-end">
+      <app-search-bar
+        className="w-full"
+        placeholder="Buscar perfis, organizacoes, projetos..."
+        (valueChange)="onSearchChange($event)"
+        (searched)="onSearch($event)"
+      />
+    </div>
+
+    <app-section-panel title="Projetos recentes">
+      <app-empty-state title="Sem projetos recentes" description="Crie um projeto ou participe de um existente para acompanhar por aqui.">
+        <a routerLink="/projects/new">
+          <app-ui-button label="Criar projeto" />
+        </a>
+      </app-empty-state>
+    </app-section-panel>
+
+    <app-section-panel title="Atividades recentes">
+      <app-empty-state title="Sem atividades recentes" description="Eventos automaticos de tarefas, participantes e fragmentos serao exibidos aqui." />
+    </app-section-panel>
+  </div>
+</div>

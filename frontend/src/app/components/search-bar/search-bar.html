@@ -1,0 +1,25 @@
+<div [class]="wrapperClass()">
+  <label class="sr-only">{{ placeholder() }}</label>
+  <app-control-group>
+    <div class="group-control relative h-11 min-w-0 flex-1 border border-[var(--color-border)] bg-[var(--color-input)]">
+      <svg lucideSearch size="18" class="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--color-muted)]" />
+      <input
+        class="h-full w-full border-0 bg-transparent pl-10 pr-3 text-sm text-[var(--color-base-content)] outline-none"
+        type="search"
+        [disabled]="disabled()"
+        [placeholder]="placeholder()"
+        [value]="value()"
+        (input)="onInput($event)"
+        (keyup.enter)="onSubmit()"
+      />
+    </div>
+    <button
+      type="button"
+      class="group-control h-11 shrink-0 border border-[var(--color-border)] bg-[var(--color-secondary-bg)] px-3 text-xs font-bold whitespace-nowrap text-[var(--color-secondary-content)] transition-colors hover:bg-[var(--color-accent-bg)] hover:text-[var(--color-accent-content)]"
+      [disabled]="disabled()"
+      (click)="onSubmit()"
+    >
+      Buscar
+    </button>
+  </app-control-group>
+</div>

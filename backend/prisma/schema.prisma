@@ -1,0 +1,149 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum PublicationOrigin {
+  Manual
+  Sistema
+  IA
+}
+
+enum PublicationType {
+  Atualizacao
+  Ideia
+  Decisao
+  Pergunta
+  Aviso
+  Atividade
+}
+
+enum TaskStatus {
+  Aberta
+  EmProgresso
+  Concluida
+}
+
+enum FragmentType {
+  Texto
+  Markdown
+  PDF
+  Imagem
+  Link
+  Documento
+  Codigo
+  Video
+}
+
+model User {
+  id           String        @id @default(cuid())
+  name         String
+  username     String        @unique
+  bio          String?
+  avatar       String?
+  banner       String?
+  email        String        @unique
+  passwordHash String?
+  googleId     String?       @unique
+  createdAt    DateTime      @default(now())
+  updatedAt    DateTime      @updatedAt
+  memberships  Participant[]
+  publications Publication[]
+  tasks        Task[]
+  comments     Comment[]
+}
+
+model Organization {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  logo        String?
+  banner      String?
+  projects    Project[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+}
+
+model Project {
+  id             String        @id @default(cuid())
+  name           String
+  description    String?
+  logo           String?
+  banner         String?
+  organizationId String?
+  organization   Organization? @relation(fields: [organizationId], references: [id])
+  participants   Participant[]
+  publications   Publication[]
+  tasks          Task[]
+  fragments      Fragment[]
+  createdAt      DateTime      @default(now())
+  updatedAt      DateTime      @updatedAt
+}
+
+model Participant {
+  id        String   @id @default(cuid())
+  userId    String
+  projectId String
+  user      User     @relation(fields: [userId], references: [id])
+  project   Project  @relation(fields: [projectId], references: [id])
+  createdAt DateTime @default(now())
+
+  @@unique([userId, projectId])
+}
+
+model Publication {
+  id          String            @id @default(cuid())
+  title       String
+  content     String
+  type        PublicationType
+  origin      PublicationOrigin
+  references  String?
+  authorId    String?
+  projectId   String
+  author      User?             @relation(fields: [authorId], references: [id])
+  project     Project           @relation(fields: [projectId], references: [id])
+  comments    Comment[]
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+}
+
+model Comment {
+  id            String      @id @default(cuid())
+  content       String
+  authorId      String?
+  publicationId String
+  author        User?       @relation(fields: [authorId], references: [id])
+  publication   Publication @relation(fields: [publicationId], references: [id])
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+}
+
+model Task {
+  id            String     @id @default(cuid())
+  title         String
+  description   String?
+  status        TaskStatus @default(Aberta)
+  responsibleId String?
+  projectId     String
+  responsible   User?      @relation(fields: [responsibleId], references: [id])
+  project       Project    @relation(fields: [projectId], references: [id])
+  createdAt     DateTime   @default(now())
+  updatedAt     DateTime   @updatedAt
+}
+
+model Fragment {
+  id          String       @id @default(cuid())
+  title       String
+  description String?
+  type        FragmentType
+  content     String
+  tags        String[]
+  projectId   String
+  project     Project      @relation(fields: [projectId], references: [id])
+  createdAt   DateTime     @default(now())
+  updatedAt   DateTime     @updatedAt
+}

@@ -1,0 +1,7 @@
+<section [class]="classes()">
+  <h3 class="text-base font-bold text-[var(--color-base-content)]">{{ title() }}</h3>
+  <p class="mx-auto mt-2 max-w-md text-sm leading-6 text-[var(--color-muted)]">{{ description() }}</p>
+  <div class="mt-5 flex justify-center">
+    <ng-content />
+  </div>
+</section>
